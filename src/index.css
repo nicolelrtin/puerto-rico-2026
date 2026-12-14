@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-paper: #faf7f0;
+  --bg-card: #ffffff;
+  --ink: #141e1a;
+  --ink-muted: #55615b;
+  --forest: #163326;
+  --emerald: #2d6a4f;
+  --gold: #ffcc00;
+  --terracotta: #c85a32;
+  --teal: #1f4e5f;
+  --ochre: #9a6b2f;
+  --border: #e5dfd2;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.topo-bg {
+  background-color: #163326;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%232D6A4F' stroke-width='1.1' stroke-opacity='0.34'%3E%3Cpath d='M-40 40 C 40 10, 110 80, 190 45 C 260 15, 300 65, 360 35'/%3E%3Cpath d='M-40 90 C 35 60, 125 130, 200 95 C 265 65, 310 115, 360 85'/%3E%3Cpath d='M-40 140 C 50 115, 115 180, 210 145 C 275 120, 315 160, 360 135'/%3E%3Cpath d='M-40 195 C 40 165, 130 230, 205 195 C 270 168, 310 215, 360 185'/%3E%3Cpath d='M-40 250 C 45 225, 110 285, 195 255 C 265 225, 310 270, 360 245'/%3E%3Cpath d='M-40 305 C 35 280, 120 335, 205 300 C 275 275, 315 315, 360 295'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Custom Leaflet overrides for clean NatGeo aesthetic */
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #e9e4d8;
+}
+
+.natgeo-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-tooltip.natgeo-tooltip {
+  background: #141e1a;
+  color: #faf7f0;
+  border: 1px solid #ffcc00;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  box-shadow: 0 4px 12px rgba(20, 30, 26, 0.25);
+}
+
+.leaflet-tooltip.natgeo-tooltip::before {
+  border-top-color: #141e1a;
+}
+
+/* Hide scrollbars cleanly on horizontal day strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: gentle-shake 0.36s ease-in-out;
+}
